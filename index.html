@@ -363,14 +363,19 @@
         </div>
 
         <!-- Reviews Form & List -->
-        <div id="reviews">
-          <div class="card" style="margin-bottom:24px;">
-            <h2 style="color:var(--navy); margin-bottom:8px;" data-fa="ثبت نظر زبان‌آموزان" data-en="Leave a Review">ثبت نظر زبان‌آموزان</h2>
-            <form id="reviewForm">
-              <div class="form-group">
-                <label data-fa="نام شما" data-en="Your Name">نام شما</label>
-                <input type="text" id="rName" required />
-              </div>
+        <section id="comments-section" dir="rtl">
+  <h3>نظرات زبان‌آموزان</h3>
+
+  <form id="comment-form">
+    <input type="text" id="comment-name" placeholder="نام شما" required maxlength="80" />
+    <textarea id="comment-message" placeholder="نظر خود را بنویسید..." required maxlength="1000"></textarea>
+    <button type="submit">ارسال نظر</button>
+  </form>
+
+  <p id="comment-status"></p>
+  <ul id="comments-list"></ul>
+</section>
+
               <div class="form-group">
                 <label data-fa="امتیاز" data-en="Rating">امتیاز</label>
                 <select id="rRating">
