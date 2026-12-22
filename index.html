@@ -147,14 +147,31 @@
     }
     .success-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 
+    /* Google Form iframe wrapper */
+    .gform-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .gform-wrap iframe {
+      width: 100%;
+      height: 520px;
+      border: 0;
+      display: block;
+    }
+
     /* Reviews */
     .review-item {
       background: #fff; border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; margin-bottom: 14px;
+      padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(10,37,64,0.04);
     }
     .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .stars { color: var(--gold-dark); font-size: 1rem; letter-spacing: 2px; }
-    .review-meta { font-size: 0.85rem; color: var(--muted); }
+    .review-meta { font-size: 0.92rem; color: var(--text); }
 
     /* Footer */
     footer {
@@ -210,7 +227,6 @@
           </div>
         </div>
         <div class="hero-img-wrap">
-          <!-- نام فایل عکس را با نام فایل آپلودشده در GitHub یکسان کنید -->
           <img src="hero-banner.png" alt="English for Real Life - Private English Classes" />
         </div>
       </div>
@@ -302,7 +318,7 @@
       </div>
     </section>
 
-    <!-- Booking & Reviews -->
+    <!-- Booking & Google Form Reviews -->
     <section id="booking" style="background:#fff; border-top:1px solid var(--border);">
       <div class="container two-col">
         <!-- Booking Form -->
@@ -362,43 +378,44 @@
           </div>
         </div>
 
-        <!-- Reviews Form & List -->
-        <section id="comments-section" dir="rtl">
-  <h3>نظرات زبان‌آموزان</h3>
-
-  <form id="comment-form">
-    <input type="text" id="comment-name" placeholder="نام شما" required maxlength="80" />
-    <textarea id="comment-message" placeholder="نظر خود را بنویسید..." required maxlength="1000"></textarea>
-    <button type="submit">ارسال نظر</button>
-  </form>
-
-  <p id="comment-status"></p>
-  <ul id="comments-list"></ul>
-</section>
-
-              <div class="form-group">
-                <label data-fa="امتیاز" data-en="Rating">امتیاز</label>
-                <select id="rRating">
-                  <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
-                  <option value="4">⭐⭐⭐⭐ (4/5)</option>
-                  <option value="3">⭐⭐⭐ (3/5)</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label data-fa="نظر شما" data-en="Your Feedback">نظر شما</label>
-                <textarea id="rText" rows="3" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-gold" style="width:100%;" data-fa="ثبت نظر" data-en="Submit Review">ثبت نظر</button>
-            </form>
-            <p id="reviewNote" style="color:#065f46; font-size:0.88rem; margin-top:10px; display:none;"
-               data-fa="نظر شما با موفقیت ثبت و در مرورگر ذخیره شد."
-               data-en="Thank you! Your review has been saved locally.">
-              نظر شما با موفقیت ثبت و در مرورگر ذخیره شد.
+        <!-- Google Form for Reviews -->
+        <div id="reviews">
+          <div class="card">
+            <h2 style="color:var(--navy); margin-bottom:8px;" data-fa="ثبت نظر (گوگل فرم)" data-en="Leave a Review (Google Form)">ثبت نظر (گوگل فرم)</h2>
+            <p style="color:var(--muted); margin-bottom:16px; font-size:0.92rem;"
+               data-fa="نظر شما مستقیماً برای مدرس ارسال می‌شود و پس از تأیید، در بخش نظرات پایین صفحه برای همه منتشر خواهد شد."
+               data-en="Your feedback goes directly to the instructor and will be published below for everyone once approved.">
+              نظر شما مستقیماً برای مدرس ارسال می‌شود و پس از تأیید، در بخش نظرات پایین صفحه برای همه منتشر خواهد شد.
             </p>
-          </div>
 
-          <div id="reviewsList"></div>
+            <!-- 👇 لینک Embed گوگل فرم خودتان را جایگزین YOUR_GOOGLE_FORM_EMBED_URL کنید -->
+            <div class="gform-wrap">
+              <iframe
+                src="YOUR_GOOGLE_FORM_EMBED_URL"
+                title="فرم ثبت نظر زبان‌آموزان"
+                loading="lazy">
+                در حال بارگذاری فرم...
+              </iframe>
+            </div>
+
+            <!-- 👇 لینک مستقیم گوگل فرم (برای کسانی که روی موبایل راحت‌ترند فرم را تمام‌صفحه باز کنند) -->
+            <div style="margin-top: 14px; text-align: center;">
+              <a href="YOUR_GOOGLE_FORM_SHARE_URL" target="_blank" class="btn btn-outline"
+                 data-fa="باز کردن فرم نظر در صفحه جدید"
+                 data-en="Open Review Form in New Tab">
+                باز کردن فرم نظر در صفحه جدید
+              </a>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Published Approved Reviews (Visible to EVERYONE) -->
+      <div class="container" style="margin-top: 48px;">
+        <div class="section-title" style="margin-bottom: 24px;">
+          <h2 data-fa="نظرات تأییدشده زبان‌آموزان" data-en="Verified Student Reviews">نظرات تأییدشده زبان‌آموزان</h2>
+        </div>
+        <div id="reviewsList" class="grid-3"></div>
       </div>
     </section>
   </main>
@@ -415,6 +432,7 @@
   </footer>
 
   <script>
+    // 1. Bilingual Toggle
     let currentLang = 'fa';
     const langBtn = document.getElementById('langToggle');
     const brandName = document.getElementById('brandName');
@@ -437,7 +455,7 @@
       applyLang(currentLang === 'fa' ? 'en' : 'fa');
     });
 
-    // Booking Form
+    // 2. Booking Form -> Telegram / Email
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const name = document.getElementById('bName').value.trim();
@@ -460,25 +478,26 @@
       document.getElementById('bookingSuccess').style.display = 'block';
     });
 
-    // Reviews with localStorage
-    const defaultReviews = [
-      { name: 'علی رضایی', rating: 5, text: 'روش تدریس بسیار کاربردی است و در چند ماه مکالمه‌ام برای مصاحبه شغلی خیلی روان شد.' },
-      { name: 'Neda K.', rating: 5, text: 'Personalized study plan and clear feedback in every single session. Highly recommended for IELTS!' }
+    // 3. نظرات تأییدشده (هر نظری که در گوگل فرم دریافت کردید، اینجا اضافه کنید تا همه ببینند)
+    const approvedReviews = [
+      {
+        name: 'علی رضایی',
+        rating: 5,
+        text: 'روش تدریس بسیار کاربردی است و در چند ماه مکالمه‌ام برای مصاحبه شغلی خیلی روان شد.'
+      },
+      {
+        name: 'Neda K.',
+        rating: 5,
+        text: 'Personalized study plan and clear feedback in every single session. Highly recommended for IELTS!'
+      },
+      // نمونه اضافه کردن نظر جدید:
+      // { name: 'نام زبان‌آموز', rating: 5, text: 'متن نظر تأییدشده...' },
     ];
-
-    function getReviews() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('mjr_reviews'));
-        return Array.isArray(saved) && saved.length ? saved : defaultReviews;
-      } catch {
-        return defaultReviews;
-      }
-    }
 
     function renderReviews() {
       const list = document.getElementById('reviewsList');
       list.innerHTML = '';
-      getReviews().forEach(r => {
+      approvedReviews.forEach(r => {
         const item = document.createElement('div');
         item.className = 'review-item';
         const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
@@ -492,19 +511,6 @@
         list.appendChild(item);
       });
     }
-
-    document.getElementById('reviewForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const name = document.getElementById('rName').value.trim();
-      const rating = Number(document.getElementById('rRating').value);
-      const text = document.getElementById('rText').value.trim();
-      const reviews = getReviews();
-      reviews.unshift({ name, rating, text });
-      localStorage.setItem('mjr_reviews', JSON.stringify(reviews));
-      this.reset();
-      renderReviews();
-      document.getElementById('reviewNote').style.display = 'block';
-    });
 
     renderReviews();
   </script>
