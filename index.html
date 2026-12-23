@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد جواد رحیمیان | کلاس‌های خصوصی زبان انگلیسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0a2540;
+      --navy-light: #163a5f;
+      --gold: #f5b301;
+      --gold-dark: #d99b00;
+      --bg: #f7f9fc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(10, 37, 64, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    html[lang="en"] body { font-family: 'Inter', 'Vazirmatn', sans-serif; }
+
+    .container { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0; gap: 16px;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--navy); text-decoration: none; }
+    .brand span { color: var(--gold-dark); }
+    .nav-links { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .lang-btn {
+      background: var(--navy); color: #fff; border: none; padding: 8px 16px;
+      border-radius: 999px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: background 0.2s;
+    }
+    .lang-btn:hover { background: var(--navy-light); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      background: linear-gradient(135deg, #ffffff 0%, #eef3f9 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center;
+    }
+    .badge {
+      display: inline-block; background: rgba(245, 179, 1, 0.16); color: #8a6400;
+      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.3; color: var(--navy); margin-bottom: 12px; }
+    .hero h2 { font-size: 1.2rem; color: var(--navy-light); font-weight: 600; margin-bottom: 16px; }
+    .hero p { color: var(--muted); margin-bottom: 24px; font-size: 1.03rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      border: none; cursor: pointer; font-family: inherit; font-size: 0.98rem;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px rgba(10,37,64,0.2); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    .hero-img-wrap {
+      border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+      border: 4px solid #fff; background: #fff;
+    }
+    .hero-img-wrap img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-title { text-align: center; margin-bottom: 40px; }
+    .section-title h2 { font-size: 1.85rem; color: var(--navy); margin-bottom: 10px; }
+    .section-title p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 24px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+    }
+    .card h3 { color: var(--navy); font-size: 1.12rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.96rem; }
+    .card-icon { font-size: 1.8rem; margin-bottom: 10px; display: inline-block; }
+
+    /* Books / Translations */
+    .book-card {
+      background: var(--card); border-radius: var(--radius); padding: 18px;
+      box-shadow: var(--shadow); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .book-cover {
+      width: 100%; height: 260px; object-fit: cover; border-radius: 12px;
+      background: #eef3f9; border: 1px solid var(--border);
+    }
+    .book-fallback {
+      width: 100%; height: 260px; border-radius: 12px;
+      background: #eef3f9; border: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 12px; color: var(--muted); font-size: 0.9rem;
+    }
+    .book-meta { font-size: 0.85rem; color: var(--muted); }
+
+    /* Skills */
+    .skills-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .skill-pill {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; display: flex; flex-direction: column; gap: 4px;
+      border-inline-start: 4px solid var(--gold);
+    }
+    .skill-pill strong { color: var(--navy); }
+    .skill-pill span { color: var(--muted); font-size: 0.9rem; }
+
+    /* Mission Banner */
+    .mission {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff; border-radius: 22px; padding: 40px 28px; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .mission p { max-width: 780px; margin: 0 auto 14px; font-size: 1.08rem; opacity: 0.95; }
+    .mission .tagline { color: var(--gold); font-weight: 800; font-size: 1.2rem; margin-top: 16px; }
+
+    /* Forms */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--navy); font-size: 0.94rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.96rem; background: #fff;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 2px solid rgba(245, 179, 1, 0.5); border-color: var(--gold-dark);
+    }
+    .success-box {
+      margin-top: 16px; padding: 16px; border-radius: 12px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; display: none;
+    }
+    .success-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Form iframe wrapper */
+    .gform-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .gform-wrap iframe {
+      width: 100%;
+      height: 520px;
+      border: 0;
+      display: block;
+    }
+
+    /* Reviews */
+    .review-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; box-shadow: 0 4px 12px rgba(10,37,64,0.04);
+    }
+    .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+    .stars { color: var(--gold-dark); font-size: 1rem; letter-spacing: 2px; }
+    .review-meta { font-size: 0.92rem; color: var(--text); }
+    .empty-reviews {
+      grid-column: 1 / -1; text-align: center; color: var(--muted);
+      background: #fff; border: 1px dashed var(--border); border-radius: 14px; padding: 24px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy); color: #e2e8f0; padding: 40px 0; text-align: center;
+      margin-top: 40px;
+    }
+    footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    footer .contacts { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin: 14px 0; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" id="brandName">محمد جواد <span>رحیمیان</span></a>
+      <nav class="nav-links">
+        <a href="#method" data-fa="روش تدریس" data-en="Method">روش تدریس</a>
+        <a href="#courses" data-fa="دوره‌ها" data-en="Courses">دوره‌ها</a>
+        <a href="#books" data-fa="ترجمه‌ها" data-en="Translations">ترجمه‌ها</a>
+        <a href="#skills" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a>
+        <a href="#booking" data-fa="رزرو کلاس" data-en="Book Class">رزرو کلاس</a>
+        <a href="#reviews" data-fa="نظرات" data-en="Reviews">نظرات</a>
+      </nav>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-fa="مدرک بین‌المللی TEFL | بیش از ۱۵ سال سابقه تدریس" data-en="TEFL Certified | 15+ Years of Teaching Experience">
+            مدرک بین‌المللی TEFL | بیش از ۱۵ سال سابقه تدریس
+          </span>
+          <h1 data-fa="زبان انگلیسی را برای زندگی واقعی یاد بگیرید!" data-en="Learn English for Real Life!">
+            زبان انگلیسی را برای زندگی واقعی یاد بگیرید!
+          </h1>
+          <h2 data-fa="کلاس‌های خصوصی آموزش زبان انگلیسی — محمد جواد رحیمیان" data-en="Private English Classes — Mohammad Javad Rahimian">
+            کلاس‌های خصوصی آموزش زبان انگلیسی — محمد جواد رحیمیان
+          </h2>
+          <p data-fa="آیا می‌خواهید انگلیسی را فراتر از کتاب‌ها و قواعد گرامری یاد بگیرید و بتوانید با اعتمادبه‌نفس در موقعیت‌های واقعی زندگی، تحصیل و کار از آن استفاده کنید؟"
+             data-en="Do you want to learn English beyond textbooks and grammar rules, and use it confidently in real-life situations, studies, and work?">
+            آیا می‌خواهید انگلیسی را فراتر از کتاب‌ها و قواعد گرامری یاد بگیرید و بتوانید با اعتمادبه‌نفس در موقعیت‌های واقعی زندگی، تحصیل و کار از آن استفاده کنید؟
+          </p>
+          <div class="hero-actions">
+            <a href="#booking" class="btn btn-primary" data-fa="رزرو جلسه و تعیین سطح" data-en="Book a Class & Level Check">رزرو جلسه و تعیین سطح</a>
+            <a href="https://t.me/mohammad5302" target="_blank" rel="noopener" class="btn btn-gold" data-fa="پیام در تلگرام" data-en="Message on Telegram">پیام در تلگرام</a>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="./hero-banner.png" alt="English for Real Life - Private English Classes" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Method -->
+    <section id="method">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-fa="روش تدریس ما چه تفاوتی دارد؟" data-en="What Makes Our Teaching Method Different?">روش تدریس ما چه تفاوتی دارد؟</h2>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <span class="card-icon">🎯</span>
+            <h3 data-fa="آموزش کاربردی و هدفمند" data-en="Practical & Goal-Oriented">آموزش کاربردی و هدفمند</h3>
+            <p data-fa="تمرکز بر یادگیری مهارت‌هایی که بتوانید در مکالمات و موقعیت‌های واقعی از آن‌ها استفاده کنید."
+               data-en="Focusing on skills you can immediately apply in real conversations and situations.">
+              تمرکز بر یادگیری مهارت‌هایی که بتوانید در مکالمات و موقعیت‌های واقعی از آن‌ها استفاده کنید.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-icon">📚</span>
+            <h3 data-fa="برنامه آموزشی اختصاصی" data-en="Personalized Study Plan">برنامه آموزشی اختصاصی</h3>
+            <p data-fa="انتخاب کتاب‌ها و منابع آموزشی متناسب با سطح، نیاز و اهداف هر زبان‌آموز."
+               data-en="Selecting books and resources tailored to each learner’s level, needs, and goals.">
+              انتخاب کتاب‌ها و منابع آموزشی متناسب با سطح، نیاز و اهداف هر زبان‌آموز.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-icon">✍️</span>
+            <h3 data-fa="تمرین‌های هدفمند" data-en="Targeted Practice">تمرین‌های هدفمند</h3>
+            <p data-fa="استفاده از تمرین‌های متنوع برای تثبیت آموخته‌ها و تبدیل دانش زبانی به مهارت عملی."
+               data-en="Using diverse exercises to reinforce learning and turn knowledge into practical skill.">
+              استفاده از تمرین‌های متنوع برای تثبیت آموخته‌ها و تبدیل دانش زبانی به مهارت عملی.
+            </p>
+          </div>
+          <div class="card">
+            <span class="card-icon">🗣</span>
+            <h3 data-fa="تأکید بر ارتباط مؤثر" data-en="Effective Communication">تأکید بر ارتباط مؤثر</h3>
+            <p data-fa="تقویت توانایی صحبت کردن، درک مکالمات و استفاده صحیح و طبیعی از زبان انگلیسی."
+               data-en="Strengthening speaking, listening comprehension, and natural use of English.">
+              تقویت توانایی صحبت کردن، درک مکالمات و استفاده صحیح و طبیعی از زبان انگلیسی.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" style="background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-fa="دوره‌های آموزشی" data-en="Available Courses">دوره‌های آموزشی</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="card-icon">🗣</span><h3 data-fa="مکالمه عمومی و روزمره (General English)" data-en="General English Conversation">مکالمه عمومی و روزمره (General English)</h3></div>
+          <div class="card"><span class="card-icon">✈️</span><h3 data-fa="انگلیسی برای مهاجرت و زندگی در خارج از کشور" data-en="English for Immigration & Living Abroad">انگلیسی برای مهاجرت و زندگی در خارج از کشور</h3></div>
+          <div class="card"><span class="card-icon">🎓</span><h3 data-fa="آمادگی آزمون‌های بین‌المللی IELTS، TOEFL و ..." data-en="IELTS, TOEFL & Exam Preparation">آمادگی آزمون‌های بین‌المللی IELTS، TOEFL و ...</h3></div>
+          <div class="card"><span class="card-icon">💼</span><h3 data-fa="انگلیسی تجاری و مکاتبات اداری (Business English)" data-en="Business English & Correspondence">انگلیسی تجاری و مکاتبات اداری (Business English)</h3></div>
+          <div class="card"><span class="card-icon">🎤</span><h3 data-fa="آمادگی مصاحبه‌های شغلی و تحصیلی" data-en="Job & Academic Interview Prep">آمادگی مصاحبه‌های شغلی و تحصیلی</h3></div>
+          <div class="card"><span class="card-icon">📖</span><h3 data-fa="انگلیسی تخصصی برای رشته‌های دانشگاهی و مشاغل" data-en="English for Specific Purposes (ESP)">انگلیسی تخصصی برای رشته‌های دانشگاهی و مشاغل</h3></div>
+          <div class="card"><span class="card-icon">👨‍👩‍👧‍👦</span><h3 data-fa="آموزش ویژه کودکان، نوجوانان و بزرگسالان" data-en="Kids, Teens & Adults">آموزش ویژه کودکان، نوجوانان و بزرگسالان</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Published Translations -->
+    <section id="books">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-fa="کتاب‌های ترجمه‌شده و آثار منتشرشده" data-en="Translated Books & Publications">کتاب‌های ترجمه‌شده و آثار منتشرشده</h2>
+          <p data-fa="تصاویر جلد کتاب‌ها را در پوشه books داخل مخزن GitHub قرار دهید تا در این بخش نمایش داده شوند."
+             data-en="Upload book cover images to the books/ folder in your GitHub repository to display them here.">
+            تصاویر جلد کتاب‌ها را در پوشه books داخل مخزن GitHub قرار دهید تا در این بخش نمایش داده شوند.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="book-card">
+            <img src="./books/book-1.jpg" alt="جلد کتاب ترجمه‌شده اول" class="book-cover"
+                 onerror="handleBookImageError(this, './books/book-1.jpg')" />
+            <h3 data-fa="عنوان کتاب ترجمه‌شده اول" data-en="Translated Book Title 1">عنوان کتاب ترجمه‌شده اول</h3>
+            <p data-fa="توضیح کوتاه درباره موضوع کتاب در حوزه روان‌شناسی یا آموزش." data-en="Short description of the book in psychology or education.">
+              توضیح کوتاه درباره موضوع کتاب در حوزه روان‌شناسی یا آموزش.
+            </p>
+            <span class="book-meta" data-fa="ناشر: نام ناشر | سال انتشار" data-en="Publisher: Publisher Name | Year">ناشر: نام ناشر | سال انتشار</span>
+          </article>
+          <article class="book-card">
+            <img src="./books/book-2.jpg" alt="جلد کتاب ترجمه‌شده دوم" class="book-cover"
+                 onerror="handleBookImageError(this, './books/book-2.jpg')" />
+            <h3 data-fa="عنوان کتاب ترجمه‌شده دوم" data-en="Translated Book Title 2">عنوان کتاب ترجمه‌شده دوم</h3>
+            <p data-fa="توضیح کوتاه درباره موضوع کتاب و مخاطبان هدف." data-en="Short description of the book and target readers.">
+              توضیح کوتاه درباره موضوع کتاب و مخاطبان هدف.
+            </p>
+            <span class="book-meta" data-fa="ناشر: نام ناشر | سال انتشار" data-en="Publisher: Publisher Name | Year">ناشر: نام ناشر | سال انتشار</span>
+          </article>
+          <article class="book-card">
+            <img src="./books/book-3.jpg" alt="جلد کتاب ترجمه‌شده سوم" class="book-cover"
+                 onerror="handleBookImageError(this, './books/book-3.jpg')" />
+            <h3 data-fa="عنوان کتاب ترجمه‌شده سوم" data-en="Translated Book Title 3">عنوان کتاب ترجمه‌شده سوم</h3>
+            <p data-fa="توضیح کوتاه درباره اثر و لینک معرفی یا تهیه." data-en="Short note about this publication.">
+              توضیح کوتاه درباره اثر و لینک معرفی یا تهیه.
+            </p>
+            <span class="book-meta" data-fa="ناشر: نام ناشر | سال انتشار" data-en="Publisher: Publisher Name | Year">ناشر: نام ناشر | سال انتشار</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">
+          <h2 data-fa="مهارت‌هایی که تقویت می‌کنید" data-en="Skills You Will Master">مهارت‌هایی که تقویت می‌کنید</h2>
+        </div>
+        <div class="skills-wrap">
+          <div class="skill-pill"><strong>Speaking</strong><span data-fa="مکالمه و صحبت کردن روان" data-en="Fluency & Confident Speaking">مکالمه و صحبت کردن روان</span></div>
+          <div class="skill-pill"><strong>Listening</strong><span data-fa="درک مکالمات و فایل‌های صوتی" data-en="Understanding Audio & Talks">درک مکالمات و فایل‌های صوتی</span></div>
+          <div class="skill-pill"><strong>Reading</strong><span data-fa="درک و تحلیل متون" data-en="Text Comprehension & Analysis">درک و تحلیل متون</span></div>
+          <div class="skill-pill"><strong>Writing</strong><span data-fa="نوشتن اصولی و صحیح" data-en="Clear & Structured Writing">نوشتن اصولی و صحیح</span></div>
+          <div class="skill-pill"><strong>Grammar</strong><span data-fa="یادگیری کاربردی گرامر" data-en="Practical Grammar in Context">یادگیری کاربردی گرامر</span></div>
+          <div class="skill-pill"><strong>Vocabulary</strong><span data-fa="گسترش دایره لغات و اصطلاحات" data-en="Words, Idioms & Expressions">گسترش دایره لغات و اصطلاحات</span></div>
+        </div>
+
+        <div class="mission" style="margin-top: 48px;">
+          <p data-fa="هدف ما فقط آموزش زبان انگلیسی نیست؛ بلکه کمک به شما برای استفاده مؤثر، صحیح و مستقل از زبان در دنیای واقعی است. فرقی نمی‌کند در ابتدای مسیر یادگیری باشید یا بخواهید مهارت‌های خود را ارتقا دهید؛ برنامه آموزشی شما متناسب با سطح و هدف شخصی‌تان طراحی می‌شود."
+             data-en="Our goal is not just teaching English; it is helping you use the language effectively, accurately, and independently in the real world. Whether you are just starting out or advancing your skills, your program is tailored to your personal level and goals.">
+            هدف ما فقط آموزش زبان انگلیسی نیست؛ بلکه کمک به شما برای استفاده مؤثر، صحیح و مستقل از زبان در دنیای واقعی است. فرقی نمی‌کند در ابتدای مسیر یادگیری باشید یا بخواهید مهارت‌های خود را ارتقا دهید؛ برنامه آموزشی شما متناسب با سطح و هدف شخصی‌تان طراحی می‌شود.
+          </p>
+          <div class="tagline">Your Goals. Your Needs. Your English Journey! ❤️</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & Google Form Reviews -->
+    <section id="booking" style="background:#fff; border-top:1px solid var(--border);">
+      <div class="container two-col">
+        <!-- Booking Form -->
+        <div class="card">
+          <h2 style="color:var(--navy); margin-bottom:8px;" data-fa="فرم رزرو کلاس و مشاوره" data-en="Book a Class & Consultation">فرم رزرو کلاس و مشاوره</h2>
+          <p style="color:var(--muted); margin-bottom:20px; font-size:0.94rem;"
+             data-fa="اطلاعات را وارد کنید تا پیام آماده ارسال به تلگرام یا ایمیل مدرس ساخته شود."
+             data-en="Fill out the form below to send your booking request directly via Telegram or Email.">
+            اطلاعات را وارد کنید تا پیام آماده ارسال به تلگرام یا ایمیل مدرس ساخته شود.
+          </p>
+          <form id="bookingForm">
+            <div class="form-group">
+              <label data-fa="نام و نام خانوادگی" data-en="Full Name">نام و نام خانوادگی</label>
+              <input type="text" id="bName" required placeholder="مثلاً: سارا محمدی" />
+            </div>
+            <div class="form-group">
+              <label data-fa="شماره تماس یا ایمیل" data-en="Phone or Email">شماره تماس یا ایمیل</label>
+              <input type="text" id="bContact" required placeholder="example@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label data-fa="دوره مورد نظر" data-en="Course">دوره مورد نظر</label>
+              <select id="bCourse">
+                <option value="General English">مکالمه عمومی و روزمره (General English)</option>
+                <option value="Immigration English">انگلیسی برای مهاجرت و زندگی در خارج</option>
+                <option value="IELTS / TOEFL">آمادگی آزمون‌های IELTS / TOEFL</option>
+                <option value="Business English">انگلیسی تجاری (Business English)</option>
+                <option value="Interview Prep">آمادگی مصاحبه‌های شغلی و تحصیلی</option>
+                <option value="ESP">انگلیسی تخصصی دانشگاهی / شغلی</option>
+                <option value="Kids & Teens">آموزش ویژه کودکان، نوجوانان و بزرگسالان</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-fa="سطح فعلی" data-en="Current Level">سطح فعلی</label>
+              <select id="bLevel">
+                <option value="Unsure / Need Assessment">مطمئن نیستم (نیاز به تعیین سطح)</option>
+                <option value="Beginner (A1)">مبتدی (A1)</option>
+                <option value="Elementary (A2)">مقدماتی (A2)</option>
+                <option value="Intermediate (B1-B2)">متوسط (B1-B2)</option>
+                <option value="Advanced (C1)">پیشرفته (C1)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-fa="توضیحات یا روزهای پیشنهادی" data-en="Notes / Preferred Schedule">توضیحات یا روزهای پیشنهادی</label>
+              <textarea id="bNotes" rows="3" placeholder="مثلاً: عصرهای یکشنبه و سه‌شنبه"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" data-fa="آماده‌سازی درخواست رزرو" data-en="Prepare Booking Request">آماده‌سازی درخواست رزرو</button>
+          </form>
+
+          <div class="success-box" id="bookingSuccess">
+            <strong data-fa="درخواست شما آماده شد! برای نهایی کردن، روی یکی از دکمه‌های زیر بزنید:" data-en="Your request is ready! Click below to send it directly:">
+              درخواست شما آماده شد! برای نهایی کردن، روی یکی از دکمه‌های زیر بزنید:
+            </strong>
+            <div class="success-actions">
+              <a id="tgSendLink" href="#" target="_blank" rel="noopener" class="btn btn-gold" data-fa="ارسال به تلگرام مدرس" data-en="Send via Telegram">ارسال به تلگرام مدرس</a>
+              <a id="mailSendLink" href="#" class="btn btn-outline" data-fa="ارسال به ایمیل" data-en="Send via Email">ارسال به ایمیل</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Form for Reviews -->
+        <div id="reviews">
+          <div class="card">
+            <h2 style="color:var(--navy); margin-bottom:8px;" data-fa="ثبت نظر زبان‌آموزان" data-en="Leave a Review">ثبت نظر زبان‌آموزان</h2>
+            <p style="color:var(--muted); margin-bottom:16px; font-size:0.92rem;"
+               data-fa="نظر شما مستقیماً برای مدرس ارسال می‌شود و پس از تأیید، به‌صورت خودکار در بخش نظرات پایین صفحه برای همه منتشر خواهد شد."
+               data-en="Your feedback goes directly to the instructor and will automatically appear below for everyone once approved.">
+              نظر شما مستقیماً برای مدرس ارسال می‌شود و پس از تأیید، به‌صورت خودکار در بخش نظرات پایین صفحه برای همه منتشر خواهد شد.
+            </p>
+
+            <div class="gform-wrap">
+              <iframe
+                src="https://forms.gle/Aq5jv6kH5A4hys4j9"
+                title="فرم ثبت نظر زبان‌آموزان"
+                loading="lazy">
+                در حال بارگذاری فرم...
+              </iframe>
+            </div>
+
+            <div style="margin-top: 14px; text-align: center;">
+              <a href="https://forms.gle/Aq5jv6kH5A4hys4j9" target="_blank" rel="noopener" class="btn btn-outline"
+                 data-fa="باز کردن فرم نظر در صفحه جدید"
+                 data-en="Open Review Form in New Tab">
+                باز کردن فرم نظر در صفحه جدید
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Published Approved Reviews (Auto-loaded from Google Apps Script JSON) -->
+      <div class="container" style="margin-top: 48px;">
+        <div class="section-title" style="margin-bottom: 24px;">
+          <h2 data-fa="نظرات تأییدشده زبان‌آموزان" data-en="Verified Student Reviews">نظرات تأییدشده زبان‌آموزان</h2>
+        </div>
+        <div id="reviewsList" class="grid-3">
+          <div class="empty-reviews">در حال بارگذاری نظرات تأییدشده...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <h3 data-fa="محمد جواد رحیمیان — مدرس زبان انگلیسی" data-en="Mohammad Javad Rahimian — English Instructor">محمد جواد رحیمیان — مدرس زبان انگلیسی</h3>
+      <div class="contacts">
+        <a href="https://t.me/mohammad5302" target="_blank" rel="noopener">Telegram: @mohammad5302</a>
+        <a href="mailto:mjrahi@gmail.com">Email: mjrahi@gmail.com</a>
+      </div>
+      <p style="font-size:0.9rem; opacity:0.8;">Your Goals. Your Needs. Your English Journey! ❤️</p>
+    </div>
+  </footer>
+
+  <script>
+    function handleBookImageError(imgEl, path) {
+      if (!imgEl || imgEl.dataset.fallbackDone) return;
+      imgEl.dataset.fallbackDone = '1';
+      const box = document.createElement('div');
+      box.className = 'book-fallback';
+      box.textContent = `تصویر یافت نشد (${path})`;
+      imgEl.replaceWith(box);
+    }
+
+    // 1. Bilingual Toggle
+    let currentLang = 'fa';
+    const langBtn = document.getElementById('langToggle');
+    const brandName = document.getElementById('brandName');
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      langBtn.textContent = lang === 'fa' ? 'English' : 'فارسی';
+      brandName.innerHTML = lang === 'fa'
+        ? 'محمد جواد <span>رحیمیان</span>'
+        : 'Mohammad Javad <span>Rahimian</span>';
+
+      document.querySelectorAll('[data-fa][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${lang}`);
+      });
+    }
+
+    langBtn.addEventListener('click', () => {
+      applyLang(currentLang === 'fa' ? 'en' : 'fa');
+    });
+
+    // 2. Booking Form -> Telegram / Email
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('bName').value.trim();
+      const contact = document.getElementById('bContact').value.trim();
+      const course = document.getElementById('bCourse').value;
+      const level = document.getElementById('bLevel').value;
+      const notes = document.getElementById('bNotes').value.trim();
+
+      const message =
+        `Hello Mr. Rahimian,\n` +
+        `Name: ${name}\n` +
+        `Contact: ${contact}\n` +
+        `Course: ${course}\n` +
+        `Level: ${level}\n` +
+        `Notes: ${notes || '-'}`;
+
+      const encoded = encodeURIComponent(message);
+      document.getElementById('tgSendLink').href = `https://t.me/mohammad5302?text=${encoded}`;
+      document.getElementById('mailSendLink').href = `mailto:mjrahi@gmail.com?subject=${encodeURIComponent('Class Booking - ' + name)}&body=${encoded}`;
+      document.getElementById('bookingSuccess').style.display = 'block';
+    });
+
+    // 3. Auto-load Approved Reviews from Google Apps Script (JSON API)
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwXw24BBnNAWBUWUh9XYhIrY3JF0uhyI-oCf-ELCx2T7fuu-xn_a39F0VJuTPFC4ncs8g/exec";
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text ?? '';
+      return div.innerHTML;
+    }
+
+    function renderReviewsList(reviews, emptyMessage) {
+      const list = document.getElementById('reviewsList');
+      if (!list) return;
+
+      if (!Array.isArray(reviews) || reviews.length === 0) {
+        list.innerHTML = `<div class="empty-reviews">${escapeHtml(emptyMessage || 'هنوز نظری تأیید نشده است.')}</div>`;
+        return;
+      }
+
+      list.innerHTML = reviews.map(r => {
+        const rating = Math.min(5, Math.max(1, Number(r.rating) || 5));
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        const name = escapeHtml(r.name || 'زبان‌آموز');
+        const text = escapeHtml(r.review || r.text || '');
+        return `
+          <article class="review-item">
+            <div class="review-head">
+              <strong>${name}</strong>
+              <span class="stars">${stars}</span>
+            </div>
+            <p class="review-meta">${text}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadApprovedReviews() {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('YOUR_APPS_SCRIPT_EXEC_URL')) {
+        renderReviewsList([], 'لطفاً آدرس Web App گوگل اپس اسکریپت را در APPS_SCRIPT_URL قرار دهید.');
+        return;
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        const rawText = await res.text();
+        let data;
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          throw new Error('پاسخ Web App فرمت JSON معتبر ندارد (احتمالاً نیاز به دسترسی Anyone یا لاگین است).');
+        }
+
+        const reviews = Array.isArray(data)
+          ? data.filter(r => String(r.review || r.text || '').trim().length > 0)
+          : [];
+
+        renderReviewsList(reviews, 'هنوز نظری تأیید نشده است.');
+      } catch (err) {
+        console.error('Error loading reviews:', err);
+        renderReviewsList([], 'امکان بارگذاری نظرات در حال حاضر وجود ندارد. جزئیات در Console ثبت شد.');
+      }
+    }
+
+    loadApprovedReviews();
+  </script>
+</body>
+</html>
