@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>محمد جواد رحیمیان | تدریس خصوصی و آنلاین زبان انگلیسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-warm: #f7f5f0;
+      --surface: #eef1f4;
+      --card: #fcfbf9;
+      --navy: #14263b;
+      --navy-soft: #223c5b;
+      --ink: #1b2430;
+      --muted: #5a6573;
+      --border: #d8dee6;
+      --accent: #8f6b2e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg-warm);
+      color: var(--ink);
+      font-family: "Vazirmatn", "Inter", system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+    }
+
+    .en-text {
+      font-family: "Inter", Georgia, serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--navy);
+      color: #f7f5f0;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 700; font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.95rem; }
+    .nav-links a, .lang-btn {
+      color: #e6ebf1;
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      background: linear-gradient(180deg, var(--surface) 0%, var(--bg-warm) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      line-height: 1.3;
+    }
+
+    .lead { color: var(--muted); max-width: 720px; margin: 0 0 24px; font-size: 1.05rem; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--navy);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .pricing-note {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    section { padding: 52px 0; }
+    h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.55rem; }
+    .section-sub { margin: 0 0 24px; color: var(--muted); }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .course-tag {
+      align-self: flex-start;
+      background: var(--surface);
+      color: var(--navy-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .course-fit {
+      margin: auto 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .review-name { font-weight: 700; color: var(--navy); }
+    .review-stars { color: var(--accent); letter-spacing: 1px; }
+
+    .review-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .goal-pill {
+      background: var(--surface);
+      color: var(--navy);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .review-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      max-width: 640px;
+    }
+
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" id="brandName">محمد جواد رحیمیان · <span class="en-text">TEFL</span></div>
+      <div class="nav-links">
+        <a href="#courses" id="navCourses">دوره‌ها</a>
+        <a href="#reviews" id="navReviews">نظرات زبان‌آموزان</a>
+        <a href="#contact" id="navContact">مشاوره</a>
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 id="heroTitle">تدریس خصوصی و آنلاین زبان انگلیسی با برنامه اختصاصی</h1>
+      <p class="lead" id="heroLead">بیش از ۱۵ سال سابقه تدریس دارای مدرک بین‌المللی TEFL و ترجمه تخصصی در حوزه روان‌شناسی؛ تمرکز بر مکالمه کاربردی، اعتمادبه‌نفس و مسیر هدفمند برای هر زبان‌آموز.</p>
+      <div class="cta-row" id="contact">
+        <a class="btn-primary" href="https://t.me/mohammad5302" target="_blank" rel="noopener" id="ctaTelegram">درخواست مشاوره و تعیین سطح در تلگرام</a>
+        <a class="btn-secondary" href="mailto:mjrahi@gmail.com" id="ctaEmail">ارسال ایمیل</a>
+      </div>
+      <div class="pricing-note" id="pricingNote">تعیین برنامه و شهریه پس از ارزیابی سطح</div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="container">
+      <h2 id="coursesTitle">دسته‌بندی دوره‌ها بر اساس خروجی</h2>
+      <p class="section-sub" id="coursesSub">هر مسیر آموزشی متناسب با نیاز واقعی شما طراحی می‌شود.</p>
+      <div class="courses-grid" id="coursesGrid"></div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <h2 id="reviewsTitle">تجربه زبان‌آموزان</h2>
+      <p class="section-sub" id="reviewsSub">نظرات پس از بررسی دستی منتشر می‌شوند.</p>
+      <div class="reviews-grid" id="reviewsList"></div>
+
+      <form class="review-form" id="reviewForm">
+        <strong id="formTitle">ثبت نظر جدید</strong>
+        <input type="text" id="reviewerName" placeholder="نام شما" required />
+        <select id="reviewerGoal">
+          <option value="مهاجرت و زندگی">مهاجرت و زندگی</option>
+          <option value="IELTS / TOEFL">IELTS / TOEFL</option>
+          <option value="کسب‌وکار و مکاتبات">کسب‌وکار و مکاتبات</option>
+          <option value="مکالمه و مصاحبه">مکالمه و مصاحبه</option>
+          <option value="کودکان و نوجوانان">کودکان و نوجوانان</option>
+        </select>
+        <select id="reviewerRating">
+          <option value="5">★★★★★ (۵)</option>
+          <option value="4">★★★★☆ (۴)</option>
+          <option value="3">★★★☆☆ (۳)</option>
+        </select>
+        <textarea id="reviewerText" rows="4" placeholder="تجربه خود از کلاس‌ها را بنویسید..." required></textarea>
+        <button class="btn-primary" type="submit" id="submitReviewBtn">ارسال نظر برای بررسی</button>
+        <div id="reviewStatus" class="pricing-note"></div>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const SUPABASE_URL = "https://tliwqrdaxlroeflaigih.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const COURSES = [
+      {
+        tagFa: "مهاجرت", tagEn: "Immigration",
+        titleFa: "زبان برای مهاجرت و زندگی", titleEn: "English for Relocation",
+        fitFa: "مناسب چه کسی است؟ متقاضیان اقامت، کار یا تحصیل در خارج از کشور.",
+        fitEn: "Best for: Applicants preparing for life, work, or study abroad."
+      },
+      {
+        tagFa: "آزمون", tagEn: "Exams",
+        titleFa: "آمادگی IELTS و TOEFL", titleEn: "IELTS & TOEFL Prep",
+        fitFa: "مناسب چه کسی است؟ داوطلبانی که به ساختار، زمان‌بندی و نمره هدف نیاز دارند.",
+        fitEn: "Best for: Candidates targeting structured band/score milestones."
+      },
+      {
+        tagFa: "کسب‌وکار", tagEn: "Business",
+        titleFa: "بیزینس و مکاتبات اداری", titleEn: "Business & Correspondence",
+        fitFa: "مناسب چه کسی است؟ مدیران، متخصصان و دانشجویان رشته‌های تخصصی.",
+        fitEn: "Best for: Professionals, managers, and ESP learners."
+      },
+      {
+        tagFa: "مکالمه", tagEn: "Speaking",
+        titleFa: "مکالمه و مصاحبه", titleEn: "Speaking & Interviews",
+        fitFa: "مناسب چه کسی است؟ زبان‌آموزانی که می‌خواهند روان و بی‌واسطه صحبت کنند.",
+        fitEn: "Best for: Learners building fluency for real conversations and interviews."
+      },
+      {
+        tagFa: "کودکان و نوجوانان", tagEn: "Youth",
+        titleFa: "دوره ویژه کودکان و نوجوانان", titleEn: "Kids & Teens Track",
+        fitFa: "مناسب چه کسی است؟ دانش‌آموزانی که به پایه قوی و انگیزه پایدار نیاز دارند.",
+        fitEn: "Best for: Young learners building strong foundations and confidence."
+      }
+    ];
+
+    let lang = "fa";
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      grid.innerHTML = COURSES.map(c => `
+        <article class="course-card">
+          <span class="course-tag">${lang === "fa" ? c.tagFa : c.tagEn}</span>
+          <h3 style="margin:0;color:var(--navy);font-size:1.1rem;">${lang === "fa" ? c.titleFa : c.titleEn}</h3>
+          <p class="course-fit">${lang === "fa" ? c.fitFa : c.fitEn}</p>
+        </article>
+      `).join("");
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleDateString(lang === "fa" ? "fa-IR" : "en-US", {
+        year: "numeric", month: "short", day: "numeric"
+      });
+    }
+
+    function renderReviews(rows) {
+      const list = document.getElementById("reviewsList");
+      if (!rows.length) {
+        list.innerHTML = `<p class="section-sub">${lang === "fa" ? "هنوز نظری منتشر نشده است." : "No approved reviews yet."}</p>`;
+        return;
+      }
+      list.innerHTML = rows.map(r => {
+        const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+        const goal = r.goal || (lang === "fa" ? "دوره عمومی" : "General English");
+        const dateText = formatDate(r.created_at);
+        return `
+          <article class="review-card">
+            <div class="review-head">
+              <span class="review-name">${escapeHtml(r.name || "")}</span>
+              <span class="review-stars" aria-label="${rating} out of 5">${stars}</span>
+            </div>
+            <div class="review-meta">
+              <span class="goal-pill">${escapeHtml(goal)}</span>
+              ${dateText ? `<span>${escapeHtml(dateText)}</span>` : ""}
+            </div>
+            <p style="margin:0;">${escapeHtml(r.review || "")}</p>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    async function loadReviews() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/reviews?approved=eq.true&order=created_at.desc`,
+          {
+            headers: {
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            }
+          }
+        );
+        if (!res.ok) return;
+        const rows = await res.json();
+        renderReviews(Array.isArray(rows) ? rows : []);
+      } catch (_) {}
+    }
+
+    document.getElementById("reviewForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById("reviewStatus");
+      const name = document.getElementById("reviewerName").value.trim();
+      const goal = document.getElementById("reviewerGoal").value;
+      const rating = Number(document.getElementById("reviewerRating").value) || 5;
+      const review = document.getElementById("reviewerText").value.trim();
+
+      const payload = { name, rating, review, approved: false };
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "application/json",
+            Prefer: "return=minimal"
+          },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Request failed");
+        e.target.reset();
+        statusEl.textContent = lang === "fa"
+          ? "نظر شما ثبت شد و پس از تایید نمایش داده می‌شود."
+          : "Your review was submitted and will appear after moderation.";
+      } catch (_) {
+        statusEl.textContent = lang === "fa"
+          ? "ارسال نظر انجام نشد؛ لطفاً دوباره تلاش کنید."
+          : "Could not submit your review. Please try again.";
+      }
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "fa" ? "en" : "fa";
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "fa" ? "English" : "فارسی";
+      document.getElementById("heroTitle").textContent = lang === "fa"
+        ? "تدریس خصوصی و آنلاین زبان انگلیسی با برنامه اختصاصی"
+        : "Private & Online English Coaching with Tailored Plans";
+      document.getElementById("pricingNote").textContent = lang === "fa"
+        ? "تعیین برنامه و شهریه پس از ارزیابی سطح"
+        : "Study plan and tuition are set after a level assessment";
+      document.getElementById("ctaTelegram").textContent = lang === "fa"
+        ? "درخواست مشاوره و تعیین سطح در تلگرام"
+        : "Book Assessment on Telegram";
+      document.getElementById("ctaEmail").textContent = lang === "fa" ? "ارسال ایمیل" : "Send Email";
+      document.getElementById("coursesTitle").textContent = lang === "fa"
+        ? "دسته‌بندی دوره‌ها بر اساس خروجی"
+        : "Outcome-Based Course Tracks";
+      document.getElementById("reviewsTitle").textContent = lang === "fa"
+        ? "تجربه زبان‌آموزان"
+        : "Learner Reviews";
+      renderCourses();
+      loadReviews();
+    });
+
+    renderCourses();
+    loadReviews();
+  </script>
+</body>
+</html>
